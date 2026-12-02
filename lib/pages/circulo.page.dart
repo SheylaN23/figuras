@@ -2,6 +2,8 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'widgets/campo.numero.dart';
+
 class CirculoPage extends StatefulWidget {
   const CirculoPage({super.key});
 
@@ -39,19 +41,14 @@ class _CirculoPageState extends State<CirculoPage> {
           "Ingresa el radio para calcular el área o el perímetro",
           style: TextStyle(fontSize: 13, color: Colors.black54),
         ),
-        const SizedBox(height: 16),
-        TextField(
-          controller: radio,
-          keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          inputFormatters: [
-            FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d*')),
-          ],
-          decoration: const InputDecoration(
-            labelText: "Radio",
-            prefixIcon: Icon(Icons.radio_button_unchecked),
-            border: OutlineInputBorder(),
-          ),
+        const SizedBox(height: 20),
+        CampoNumero(
+          base: radio,
+          titulo: 'base',
+          ayuda: 'Ingrese radio',
+          icono: Icon(Icons.radio_button_unchecked),
         ),
+
         const SizedBox(height: 14),
         Row(
           children: [

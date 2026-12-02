@@ -1,6 +1,8 @@
 import 'dart:math';
+
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+
+import 'widgets/campo.numero.dart';
 
 class TrianguloPage extends StatefulWidget {
   const TrianguloPage({super.key});
@@ -42,31 +44,20 @@ class _TrianguloPageState extends State<TrianguloPage> {
           style: TextStyle(fontSize: 13, color: Colors.black54),
         ),
         const SizedBox(height: 16),
-        TextField(
-          controller: base,
-          keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          inputFormatters: [
-            FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d*')),
-          ],
-          decoration: const InputDecoration(
-            labelText: "Base",
-            prefixIcon: Icon(Icons.straighten),
-            border: OutlineInputBorder(),
-          ),
+        CampoNumero(
+          base: base,
+          titulo: 'base',
+          ayuda: 'Ingrese base',
+          icono: Icon(Icons.straight),
         ),
-        const SizedBox(height: 10),
-        TextField(
-          controller: altura,
-          keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          inputFormatters: [
-            FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d*')),
-          ],
-          decoration: const InputDecoration(
-            labelText: "Altura",
-            prefixIcon: Icon(Icons.height),
-            border: OutlineInputBorder(),
-          ),
+        SizedBox(height: 10),
+        CampoNumero(
+          base: altura,
+          titulo: 'altura',
+          ayuda: 'Ingrese altura',
+          icono: Icon(Icons.straight),
         ),
+
         const SizedBox(height: 14),
         Row(
           children: [

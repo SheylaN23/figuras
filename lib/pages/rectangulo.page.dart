@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'widgets/campo.numero.dart';
+
 class RectanguloPage extends StatefulWidget {
   const RectanguloPage({super.key});
 
@@ -41,18 +43,14 @@ class _RectanguloPageState extends State<RectanguloPage> {
           style: TextStyle(fontSize: 13, color: Colors.black54),
         ),
         const SizedBox(height: 16),
-        TextField(
-          controller: base,
-          keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          inputFormatters: [
-            FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d*')),
-          ],
-          decoration: const InputDecoration(
-            labelText: "Base",
-            prefixIcon: Icon(Icons.straighten),
-            border: OutlineInputBorder(),
-          ),
+
+         CampoNumero(
+          base: base,
+          titulo: 'base',
+          ayuda: 'Ingrese la base',
+          icono: Icon(Icons.radio_button_unchecked),
         ),
+
         const SizedBox(height: 10),
         TextField(
           controller: altura,
